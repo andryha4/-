@@ -1,0 +1,85 @@
+:root {
+    --green: #238b57;
+    --orange: #f28c28;
+    --yellow: #ffd447;
+    --light: #fff9e9;
+    --dark: #252525;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+}
+
+/* Шапка сайта */
+header {
+    background: #fff8df;
+    padding: 20px 50px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.lemon {
+    font-size: 55px;
+}
+
+header h1 {
+    font-size: 38px;
+    display: flex;
+    gap: 10px;
+}
+
+.altyn {
+    color: #e65b32;
+}
+
+.food {
+    color: #16875a;
+}
+
+.subtitle {
+    color: #16875a;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+/* Основная часть */
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border-left: 6px solid var(--yellow);
+}
+
+/* Кнопки */
+button {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--green);
+}
