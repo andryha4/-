@@ -1,42 +1,157 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Altyn Food — продукты с доставкой</title>
+    <title>Altyn Food — продукты онлайн</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <div class="brand">
-        <div class="lemon">🍋</div>
+<header class="header">
+    <div class="header-inner">
+        <a href="#" class="brand">
+            <span class="lemon">🍋</span>
+            <span class="brand-name">
+                <strong><span>ALTYN</span> FOOD</strong>
+                <small>СУПЕРМАРКЕТ ОНЛАЙН</small>
+            </span>
+        </a>
 
-        <div>
-            <h1>
-                <span class="altyn">ALTYN</span>
-                <span class="food">FOOD</span>
-            </h1>
-            <p class="subtitle">Супермаркет онлайн</p>
+        <div class="search-box">
+            <span>⌕</span>
+            <input id="search-input" type="text"
+                   placeholder="Найти любимые продукты...">
         </div>
+
+        <button class="cart-button" id="open-cart">
+            🛒 Корзина
+            <span id="cart-count">0</span>
+        </button>
     </div>
 </header>
 
-    <main>
-        <section class="welcome">
-            <h2>Покупайте продукты онлайн</h2>
-            <p>Выбирайте любимые продукты, добавляйте их в корзину и оформляйте заказ.</p>
-            <button>Перейти к покупкам</button>
-        </section>
+<nav class="navigation">
+    <div class="nav-inner">
+        <a href="#catalog">Каталог</a>
+        <a href="#categories">Категории</a>
+        <a href="#offers">Акции</a>
+        <a href="#about">О нас</a>
+    </div>
+</nav>
 
-        <section class="products">
-            <h2>Популярные товары</h2>
-            <div id="product-list">
-                <!-- Здесь позже появятся товары -->
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">АЛТЫН FOOD — РЯДОМ С ВАМИ</span>
+            <h1>Свежие продукты<br>для вашего дома</h1>
+            <p>Покупайте любимые продукты онлайн.
+               Всё необходимое — в одном месте.</p>
+            <a href="#catalog" class="hero-button">Перейти к покупкам →</a>
+        </div>
+        <div class="hero-image"></div>
+    </section>
+
+    <section class="categories-section" id="categories">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">ВЫБИРАЙТЕ ЛЮБИМОЕ</span>
+                <h2>Категории товаров</h2>
             </div>
-        </section>
-    </main>
+        </div>
 
-    <script src="script.js"></script>
+        <div class="category-list">
+            <button class="category active" data-category="all">Все товары</button>
+            <button class="category" data-category="Фрукты"> Фрукты</button>
+            <button class="category" data-category="Овощи"> Овощи</button>
+            <button class="category" data-category="Молочные продукты"> Молочные</button>
+            <button class="category" data-category="Выпечка"> Выпечка</button>
+            <button class="category" data-category="Напитки"> Напитки</button>
+        </div>
+    </section>
+
+    <section class="products-section" id="catalog">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">НА КАЖДЫЙ ДЕНЬ</span>
+                <h2>Популярные товары</h2>
+            </div>
+            <span class="product-hint">Выбирайте и добавляйте в корзину</span>
+        </div>
+
+        <div class="product-grid" id="product-list"></div>
+    </section>
+
+    <section class="offer-banner" id="offers">
+        <div>
+            <span class="eyebrow">ВЫГОДНЫЕ ПОКУПКИ</span>
+            <h2>Всё необходимое<br>в одном месте!</h2>
+            <p>Соберите свою корзину и оформите заказ онлайн.</p>
+            <a href="#catalog" class="offer-button">Смотреть каталог →</a>
+        </div>
+        <div class="offer-decoration">🍋</div>
+    </section>
+
+</main>
+
+<footer id="about">
+    <div class="footer-brand">🍋 ALTYN FOOD</div>
+    <p>Ваш онлайн-магазин продуктов</p>
+</footer>
+
+<div class="cart-overlay" id="cart-overlay">
+    <aside class="cart-panel">
+        <div class="cart-header">
+            <h2>Ваша корзина</h2>
+            <button id="close-cart" class="close-button">✕</button>
+        </div>
+
+        <div id="cart-items" class="cart-items"></div>
+
+        <div class="cart-bottom">
+            <div class="total-row">
+                <span>Итого:</span>
+                <strong id="cart-total">0 ₸</strong>
+            </div>
+            <button id="checkout-button" class="checkout-button">
+                Оформить заказ
+            </button>
+        </div>
+    </aside>
+</div>
+
+<div class="checkout-overlay" id="checkout-overlay">
+    <form class="checkout-form" id="checkout-form">
+        <button type="button" class="close-button"
+                id="close-checkout">✕</button>
+        <h2>Оформление заказа</h2>
+        <p>Заполните данные для демонстрационного заказа.</p>
+
+        <label>Ваше имя</label>
+        <input type="text" id="customer-name"
+               placeholder="Например, Алексей" required>
+
+        <label>Номер телефона</label>
+        <input type="tel" id="customer-phone"
+               placeholder="+7 700 000 00 00" required>
+
+        <label>Адрес доставки</label>
+        <input type="text" id="customer-address"
+               placeholder="Улица, дом, квартира" required>
+
+        <button type="submit" class="checkout-button">
+            Подтвердить заказ
+        </button>
+    </form>
+</div>
+
+<div id="toast" class="toast">
+    <strong id="toast-title">Добавлено в корзину!</strong>
+    <p id="toast-message"></p>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
