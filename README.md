@@ -26,3 +26,5 @@ Altyn Food — Интернет-супермаркет с доставкой н�
   При разработке проекта ChatGPT использовался исключительно как вспомогательный инструмент:
   Помощь в поиске и исправлении багов в JavaScript-логике (корзина и фильтрация).
   Консультации по оптимизации структуры кода.
+
+Презентация: https://www.figma.com/proto/Fs5cvNKheSBkgaIExkE9Z2/Slidy-Presentation-Template-for-Your-Next-Pitch-Deck-V1.0--Community-?node-id=4-80&p=f&t=losp1F73CQm7h4TK-0&scaling=min-zoom&content-scaling=fixed&page-id=1%3A2
